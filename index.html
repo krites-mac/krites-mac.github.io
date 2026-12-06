@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krites — an LLM council for your Mac</title>
+<meta name="description" content="Krites is a free, open-source macOS app where Claude, Gemini, GPT-OSS, Qwen and other AI models debate your question in rounds, critique each other anonymously, and a judge writes the verdict.">
+<link rel="canonical" href="https://krites-mac.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://krites-mac.github.io/">
+<meta property="og:title" content="Krites — an LLM council for your Mac">
+<meta property="og:description" content="Several AI models debate your question, critique each other anonymously, and a judge writes the verdict. Native, local-first, free.">
+<meta property="og:image" content="https://krites-mac.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2f6bf0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6bf0'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='42' text-anchor='middle' fill='white'%3E%CE%BA%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Krites",
+  "alternateName": "Krites LLM council",
+  "description": "A native macOS app where several AI models debate a question in rounds, critique each other anonymously, and a judge writes the verdict.",
+  "applicationCategory": "ProductivityApplication",
+  "operatingSystem": "macOS 26 or later",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "license": "https://opensource.org/licenses/MIT",
+  "downloadUrl": "https://github.com/krites-mac/Krites/releases/latest",
+  "codeRepository": "https://github.com/krites-mac/Krites",
+  "screenshot": "https://krites-mac.github.io/assets/debate.jpg"
+}
+</script>
+<style>
+  :root {
+    --accent: #2f6bf0; --accent-ink: #2456c8; --ink: #17181c; --muted: #5b5e6b;
+    --canvas: #faf9fc; --card: #ffffff; --line: #e6e5ee; --warm: #f6b48e;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; color: var(--ink); background: var(--canvas);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent-ink); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header.top { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; text-decoration: none; color: var(--ink); }
+  .mark { width: 32px; height: 32px; border-radius: 9px; background: var(--accent); color: #fff; display: grid; place-items: center; font: 26px/1 Georgia, "Times New Roman", serif; }
+  nav a { margin-left: 22px; color: var(--muted); text-decoration: none; font-size: 15px; }
+  nav a:hover { color: var(--ink); }
+  .hero {
+    position: relative; overflow: hidden; text-align: center; padding: 72px 0 40px;
+    background:
+      radial-gradient(900px 420px at 85% -10%, rgba(246,180,142,.55), transparent 60%),
+      radial-gradient(900px 500px at 0% 110%, rgba(140,170,240,.45), transparent 60%);
+  }
+  h1 { font-size: clamp(38px, 6vw, 64px); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 18px; }
+  .lede { font-size: clamp(18px, 2.2vw, 21px); color: var(--muted); max-width: 720px; margin: 0 auto 30px; }
+  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 999px; font-weight: 600; text-decoration: none; font-size: 16px; }
+  .btn.primary { background: var(--accent); color: #fff; box-shadow: 0 6px 20px rgba(47,107,240,.3); }
+  .btn.primary:hover { background: #2259d6; }
+  .btn.ghost { background: rgba(255,255,255,.75); color: var(--ink); border: 1px solid var(--line); }
+  .meta { margin-top: 14px; font-size: 14px; color: var(--muted); }
+  .shot { margin: 44px auto 0; max-width: 980px; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 80px rgba(30,40,80,.22), 0 0 0 1px rgba(0,0,0,.06); }
+  .shot img { display: block; width: 100%; height: auto; }
+  section { padding: 72px 0; }
+  h2 { font-size: clamp(28px, 3.6vw, 38px); letter-spacing: -0.015em; margin: 0 0 12px; }
+  .sub { color: var(--muted); max-width: 680px; margin: 0 0 36px; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: s; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #e9efff; color: var(--accent-ink); font-weight: 700; font-size: 14px; margin-bottom: 12px; }
+  .step h3, .feat h3 { margin: 0 0 6px; font-size: 17px; }
+  .step p, .feat p { margin: 0; color: var(--muted); font-size: 15px; }
+  .split { display: grid; grid-template-columns: 1fr 1.25fr; gap: 48px; align-items: center; }
+  .feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 32px; }
+  .feat { padding-top: 14px; border-top: 2px solid var(--line); }
+  .band { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  ol.install { padding-left: 22px; }
+  ol.install li { margin-bottom: 10px; }
+  code { font: 14px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; background: #f0eff5; padding: 2px 6px; border-radius: 6px; }
+  pre { background: #17181c; color: #e9e9ef; padding: 14px 16px; border-radius: 10px; overflow-x: auto; }
+  pre code { background: none; padding: 0; color: inherit; }
+  details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--muted); margin: 10px 0 0; }
+  footer { padding: 40px 0 60px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  @media (max-width: 860px) {
+    .steps, .feats { grid-template-columns: 1fr 1fr; }
+    .split { grid-template-columns: 1fr; }
+    nav { display: none; }
+  }
+  @media (max-width: 520px) { .steps, .feats { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="/"><span class="mark" aria-hidden="true">κ</span>Krites</a>
+      <nav>
+        <a href="#how">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/krites-mac/Krites">GitHub</a>
+      </nav>
+    </header>
+    <h1>Don't trust one AI.<br>Ask a council.</h1>
+    <p class="lede">Krites is a native Mac app where Claude, Gemini, GPT-OSS, Qwen and other models debate your question in rounds, critique each other's answers anonymously, and a judge writes the verdict.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/krites-mac/Krites/releases/latest">Download for Mac — free</a>
+      <a class="btn ghost" href="https://github.com/krites-mac/Krites">View on GitHub</a>
+    </div>
+    <p class="meta">macOS 26 or later · Apple Silicon and Intel · open source (MIT) · no account, no telemetry</p>
+    <div class="shot"><img src="assets/composer.jpg" width="1600" height="1000" alt="Krites window: a question box with Gemini, GPT-OSS and Qwen selected as participants and Gemini as judge"></div>
+  </div>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <h2>How a debate works</h2>
+    <p class="sub">One model answers confidently even when it is wrong. A council has to defend its answers.</p>
+    <div class="steps">
+      <div class="step"><h3>Independent answers</h3><p>Every model answers on its own, without seeing the others.</p></div>
+      <div class="step"><h3>Anonymous critique</h3><p>Answers become A, B, C… so models judge arguments, not brands. One plays devil's advocate.</p></div>
+      <div class="step"><h3>Revision</h3><p>Each model revises its position after reading the critiques, for up to three rounds.</p></div>
+      <div class="step"><h3>Verdict</h3><p>A judge weighs the evidence and writes the answer, with a reliability rating and what to double-check.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div>
+      <h2>A verdict you can act on</h2>
+      <p class="sub" style="margin-bottom:16px">The short answer comes first. Then a table of where the models disagree and who changed their mind, the points to verify, and why the judge decided that way.</p>
+      <p class="sub">Keep the conversation going afterwards: ask a quick follow-up to one model, or call the whole council again.</p>
+    </div>
+    <div class="shot" style="margin:0"><img src="assets/debate.jpg" width="1600" height="1000" loading="lazy" alt="A finished debate in Krites: the council verdict with a reliability rating and a table of where Qwen, Gemini and GPT-OSS diverge"></div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Built for the Mac, free to run</h2>
+    <p class="sub">No server to set up, no subscription to buy. Bring free API keys, or use the Claude subscription you already have.</p>
+    <div class="feats">
+      <div class="feat"><h3>Free model tiers</h3><p>Works with the free tiers of Gemini (Google AI Studio), Groq, OpenRouter, Mistral and Cerebras.</p></div>
+      <div class="feat"><h3>Your Claude subscription</h3><p>Claude joins through the official Claude Code CLI you are already signed in to.</p></div>
+      <div class="feat"><h3>Up to 10 participants</h3><p>Pick the models, 0 to 3 rounds and the judge. Fast, Standard or Deep, with a time estimate.</p></div>
+      <div class="feat"><h3>Automatic fallbacks</h3><p>If a free model is slow, rate-limited or retired, Krites switches to the best variant that answers.</p></div>
+      <div class="feat"><h3>Web search and files</h3><p>Gather sources before the debate. Attach PDFs, code and images; text is extracted on your Mac.</p></div>
+      <div class="feat"><h3>Private by design</h3><p>Everything runs locally. Keys live in the macOS Keychain. The only automatic request is the update check.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="install" class="band">
+  <div class="wrap">
+    <h2>Install</h2>
+    <ol class="install">
+      <li>Download the DMG for your Mac from <a href="https://github.com/krites-mac/Krites/releases/latest">GitHub Releases</a>: <code>apple-silicon</code> for M1 and later, <code>intel</code> for Intel Macs.</li>
+      <li>Open the DMG and drag <strong>Krites</strong> to <strong>Applications</strong>.</li>
+      <li>Krites is signed with the project's own certificate but not yet notarized by Apple, so macOS blocks the first launch. Open it once, then go to <strong>System Settings ▸ Privacy &amp; Security</strong> and click <strong>Open Anyway</strong>. Or, in Terminal:
+        <pre><code>xattr -dr com.apple.quarantine /Applications/Krites.app</code></pre></li>
+      <li>The first-launch guide helps you add a free Gemini or Groq key in about two minutes.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details><summary>Is Krites really free?</summary><p>Yes. The app is open source under the MIT license, and it runs on the free tiers of several model providers. You pay a provider only if you choose a paid key.</p></details>
+    <details><summary>Where do my questions go?</summary><p>Only to the model providers you configure. Krites has no server and collects no data; history and settings stay in your Library folder.</p></details>
+    <details><summary>Why does macOS warn me the first time?</summary><p>The app is not notarized by Apple yet. The code is public, and every release includes SHA-256 checksums you can verify.</p></details>
+    <details><summary>How is it different from other LLM-council projects?</summary><p>Most are web apps you run with Python and Node. Krites is a native Mac app with history, follow-up questions, attachments and automatic fallbacks when a free model stops answering.</p></details>
+    <details><summary>What does the name mean?</summary><p><em>Kritēs</em> (κριτής) is Greek for "judge", the role that writes the verdict. The app was called Conclave until version 0.5.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Krites · MIT license · an independent project, not affiliated with Anthropic, Google, OpenAI or other providers.</span>
+    <span><a href="https://github.com/krites-mac/Krites">GitHub</a> · <a href="https://github.com/krites-mac/Krites/issues">Feedback</a></span>
+  </div>
+</footer>
+</body>
+</html>
