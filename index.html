@@ -47,7 +47,7 @@
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
   header.top { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; text-decoration: none; color: var(--ink); }
-  .mark { width: 32px; height: 32px; border-radius: 9px; background: var(--accent); color: #fff; display: grid; place-items: center; font: 26px/1 Georgia, "Times New Roman", serif; }
+  .mark { width: 32px; height: 32px; display: block; }
   nav a { margin-left: 22px; color: var(--muted); text-decoration: none; font-size: 15px; }
   nav a:hover { color: var(--ink); }
   .hero {
@@ -100,7 +100,7 @@
 <div class="hero">
   <div class="wrap">
     <header class="top">
-      <a class="brand" href="/"><span class="mark" aria-hidden="true">κ</span>Krites</a>
+      <a class="brand" href="/"><img class="mark" src="/assets/favicon.svg" width="32" height="32" alt="">Krites</a>
       <nav>
         <a href="#how">How it works</a>
         <a href="#features">Features</a>
